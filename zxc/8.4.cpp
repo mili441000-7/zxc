@@ -1,12 +1,42 @@
 #include <iostream>
 #include <iomanip>
+#include <windows.h>
 using namespace std;
 
-double Total(double price, double quantity) {
-	return price * quantity;
+double calcTotal(double price, int quantity) {
+    return price * quantity;
 }
+
+
 void printReceipt(string name, double price, int quantity, double total) {
-    string line = "==========================================";
-    string dash = "------------------------------------------";
-     cout << "\n" << line << endl;
-     cout << setw(31) << "TECH STORE" << 
+    cout << "\n========== ЧЕК ==========\n";
+    cout << "Товар:      " << name << endl;
+    cout << "Цена:       " << fixed << setprecision(2) << price << " руб." << endl;
+    cout << "Количество: " << quantity << " шт." << endl;
+    cout << "-------------------------\n";
+    cout << "Итого:      " << total << " руб." << endl;
+    cout << "=========================\n";
+}
+
+
+
+
+//int main() {
+//    SetConsoleCP(65001);
+//    SetConsoleOutputCP(65001);
+//    string name;
+//    double price;
+//    int quantity;
+//
+//    cout << "Название товара: ";
+//    cin >> name;
+//    cout << "Цена за единицу: ";
+//    cin >> price;
+//    cout << "Количество: ";
+//    cin >> quantity;
+//
+//    double total = calcTotal(price, quantity);
+//    printReceipt(name, price, quantity, total);
+//
+//    return 0;
+//}
